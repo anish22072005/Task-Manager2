@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Sora:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <div class="hero-row">
+        <h1>Task Manager</h1>
+        <span class="hero-badge">Productive Day</span>
+      </div>
+      <p class="subtitle">Plan your day with focused, trackable tasks.</p>
+
+      <form id="task-form" class="task-form">
+        <label for="title">New task</label>
+        <div class="form-row">
+          <input id="title" name="title" type="text" maxlength="120" required />
+          <button type="submit">Add</button>
+        </div>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p id="error" class="error" role="alert" aria-live="assertive"></p>
+
+      <div class="filter-row">
+        <label for="filter-trigger">Filter</label>
+        <div class="filter-dropdown" id="filter-dropdown">
+          <button
+            id="filter-trigger"
+            class="filter-trigger"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="filter-menu"
+          >
+            <span id="filter-label">All</span>
+            <span class="caret" aria-hidden="true"></span>
+          </button>
+
+          <ul id="filter-menu" class="filter-menu" role="listbox" aria-label="Filter tasks">
+            <li>
+              <button class="filter-option active" type="button" role="option" data-value="all" aria-selected="true">
+                All
+              </button>
+            </li>
+            <li>
+              <button class="filter-option" type="button" role="option" data-value="completed" aria-selected="false">
+                Completed
+              </button>
+            </li>
+            <li>
+              <button class="filter-option" type="button" role="option" data-value="incomplete" aria-selected="false">
+                Incomplete
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
